@@ -102,9 +102,9 @@ L5:
     %t13_0 = %t8_0[%t14_0]
 ```
 
-The issue above is that %t14_0 is assigned %t24_0 but latter is not defined yet...
+The issue above is that `%t14_0` is assigned `%t24_0` but latter is not defined yet...
 
-The Incremental SSA version failed to but the error was different.
+The Incremental SSA version failed too, but the error was different, so indicated a different issue.
 
 Clearly the generated IR is incorrect.
 
@@ -170,7 +170,7 @@ L9:
 L1:
 ```
 
-The issue is in L3 basic block, where p2 is accessed but this is not yet defined.
+The issue is in `L3` basic block, where `p2` is accessed but this is not yet defined.
 
 Braun's method appears to generate correct SSA:
 
@@ -206,3 +206,6 @@ L9:
     goto  L1
 L1:
 ```
+
+Given that even the test cases failed when using Braun's method of SSA construction, I think that more than one error is present.
+Since we also use a Dominator based method to exit from SSA, potentially this could also be where there are issues, in which case it is worth checking that the Dominator tree is correct for above program.
