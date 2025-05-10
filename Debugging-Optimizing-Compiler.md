@@ -215,3 +215,9 @@ Since we also use a Dominator based method to exit from SSA, potentially this co
 Here is the control flow graph
 
 ![bug1-cflow](https://github.com/user-attachments/assets/0a8d8a63-108a-4d64-affc-4468faf51f8c)
+
+## Dominator Tree
+
+Next up lets look at the Dominator Tree:
+
+![pre-ssa-domtree](https://github.com/user-attachments/assets/4cc4816f-29ab-43e8-8f96-af2c61365e3b)
