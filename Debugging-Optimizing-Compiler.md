@@ -209,3 +209,9 @@ L1:
 
 Given that even the test cases failed when using Braun's method of SSA construction, I think that more than one error is present.
 Since we also use a Dominator based method to exit from SSA, potentially this could also be where there are issues, in which case it is worth checking that the Dominator tree is correct for above program.
+
+## Control Flow Graph
+
+Here is the control flow graph
+
+![bug1-cflow](https://github.com/user-attachments/assets/0a8d8a63-108a-4d64-affc-4468faf51f8c)
