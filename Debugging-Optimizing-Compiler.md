@@ -221,3 +221,8 @@ Here is the control flow graph
 Next up lets look at the Dominator Tree:
 
 ![pre-ssa-domtree](https://github.com/user-attachments/assets/4cc4816f-29ab-43e8-8f96-af2c61365e3b)
+
+Well, the DOM tree looks correct to me.
+
+So our next stop is to check the liveness calculation and the Dominance Frontiers.
+
