@@ -260,3 +260,77 @@ The original DF calculation was based on description in Engineering a Compiler b
 I implemented a second method described by Appel in Modern Compiler Implementation in C - discovering that there is an error in the printed edition, and the book's Errata gives the correction. 
 The two methods agree on the DF sets.
 
+## Pre-SSA Liveness
+
+The liveness calculation is as follows
+
+```
+func bug(N: Int)
+L0:
+    arg N
+    p = 2
+    goto  L2
+    #UEVAR   = {}
+    #VARKILL = {N, p}  
+    #LIVEIN  = {}
+    #LIVEOUT = {N, p}
+L2:
+    %t2 = p<N
+    if %t2 goto L3 else goto L4
+    #UEVAR   = {N, p}
+    #VARKILL = {%t2}
+    #LIVEIN  = {N, p}
+    #LIVEOUT = {N, p}
+L3:
+    if p goto L5 else goto L6
+    #UEVAR   = {p}
+    #VARKILL = {}
+    #LIVEIN  = {N, p}
+    #LIVEOUT = {N, p}
+L5:
+    %t3 = p+1
+    p = %t3
+    goto  L6
+    #UEVAR   = {p}
+    #VARKILL = {p, %t3}
+    #LIVEIN  = {N, p}
+    #LIVEOUT = {N, p}
+L6:
+    goto  L2
+    #UEVAR   = {}
+    #VARKILL = {}
+    #LIVEIN  = {N, p}
+    #LIVEOUT = {N, p}
+L4:
+    goto  L7
+    #UEVAR   = {}
+    #VARKILL = {}
+    #LIVEIN  = {N, p}
+    #LIVEOUT = {N, p}
+L7:
+    %t4 = p<N
+    if %t4 goto L8 else goto L9
+    #UEVAR   = {N, p}
+    #VARKILL = {%t4}
+    #LIVEIN  = {N, p}
+    #LIVEOUT = {N, p}
+L8:
+    %t5 = p+1
+    p = %t5
+    goto  L7
+    #UEVAR   = {p}
+    #VARKILL = {p, %t5}
+    #LIVEIN  = {N, p}
+    #LIVEOUT = {N, p}
+L9:
+    goto  L1
+    #UEVAR   = {}
+    #VARKILL = {}
+    #LIVEIN  = {}
+    #LIVEOUT = {}
+L1:
+    #UEVAR   = {}
+    #VARKILL = {}
+    #LIVEIN  = {}
+    #LIVEOUT = {}
+```
