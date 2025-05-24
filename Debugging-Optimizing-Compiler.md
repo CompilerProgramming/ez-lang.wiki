@@ -226,3 +226,20 @@ Well, the DOM tree looks correct to me.
 
 So our next stop is to check the liveness calculation and the Dominance Frontiers.
 
+## Dominance Frontiers
+
+The calculated values are:
+
+```
+L0:
+L2: L2
+L4:
+L7: L7
+L9:
+L1:
+L8: L7
+L3: L2
+L5: L6
+L6: L2
+```
+
