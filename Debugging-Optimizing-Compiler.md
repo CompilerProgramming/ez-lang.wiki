@@ -249,3 +249,9 @@ To check this we have to look back at the CFG and consult the Dominator Tree for
 * L4 dominates L4,L7,L8,L9 and L1, and we have no edges going out from this region, so L4's DF is empty.
 * L7 dominates L7,L8,L9,L1 but we have an edge from L8 back to L7, so L7's DF contains L7.
 * L9 and L1's DF are trivially correct.
+* L8 dominates only itself, but has edge going out to L7, hence L8's DF contains L7.
+* L3 dominates L3,L5,L6, but we have an edge from this region to L2, hence L3's DF contains L2.
+* L5 dominates itself, but has outgoing edge to L6, hence L5's DF contains L6.
+* L6 dominates itself, but has outgoing edge to L2, hence L6's DF contains L2.
+
+In summary the DF calculation looks correct. To doubly verify this, I would like to implement an alternative DF calculator and confirm results are the same.
