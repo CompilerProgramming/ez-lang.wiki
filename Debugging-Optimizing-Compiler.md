@@ -248,3 +248,4 @@ To check this we have to look back at the CFG and consult the Dominator Tree for
 * L2 dominates all blocks except L0; but there is an edge from the dominated region back to L2 (from L6). So this looks correct.
 * L4 dominates L4,L7,L8,L9 and L1, and we have no edges going out from this region, so L4's DF is empty.
 * L7 dominates L7,L8,L9,L1 but we have an edge from L8 back to L7, so L7's DF contains L7.
+* L9 and L1's DF are trivially correct.
