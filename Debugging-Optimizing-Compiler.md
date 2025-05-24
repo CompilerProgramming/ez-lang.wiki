@@ -340,3 +340,57 @@ I was tempted to start this investigation in the SSA transformation step that is
 
 ## SSA Renaming
 
+I finally started to investigate why the variable p was being renamed to p_2 instead of p_1 in Basic Block L3.
+
+It was useful to put a log message in the search() method that walks down the DOM tree.
+
+```
+Searching in block L0
+Searching in block L2
+Searching in block L4
+Searching in block L7
+Searching in block L9
+Searching in block L1
+Searching in block L8
+Searching in block L3
+Searching in block L5
+Searching in block L6
+```
+
+This shows that L3 is visited later - its sibling L4 and the tree below it is visited first. This gave me the hint that perhaps the rename stack for p is not being popped fully as the search() unwinds; so I used the Debuggger to verify what was on the name stack at the point of renaming.
+
+It turned out that this was indeed the case - the stack size was bigger than expected.
+
+I looked at the search method and saw that new name is pushed on the stack in two places:
+
+* When processing Phi instructions
+* When processing regular instructions that defined vars
+
+However, when popping the stack, only the regular instruction was handled.
+So that seemed to be the bug.
+
+I modified the stack popping code to this:
+
+```
+        for (Instruction i: block.instructions) {
+            if (i.definesVar()) {
+                var reg = i.def();
+                stacks[reg.nonSSAId()].pop();
+            }
+            else if (i instanceof Instruction.Phi phi) {
+                var reg = phi.value();
+                stacks[reg.nonSSAId()].pop();
+            }
+        }
+```
+
+Reran the test and this appeared to have fixed the issue.
+
+## Conclusion
+
+This bug was caused by a choice I made in the IR design; Phi instructions define and use vars, but I kept the interface of Phi distinct to ensure that Phis were not mistaken as regular instructions during Liveness calculation. I also wanted to be deliberate about when/how a Phi was processed versus other instructions. This decision meant that the code that checked that an instruction defines a var or not, did not handle the Phi instruction.
+
+More testing and careful review is necessary to ensure that
+
+* The same error does not happen in other scenarios
+* Explore merging the distinct interfaces into one to avoid such mistakes
