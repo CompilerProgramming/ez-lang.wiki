@@ -254,4 +254,9 @@ To check this we have to look back at the CFG and consult the Dominator Tree for
 * L5 dominates itself, but has outgoing edge to L6, hence L5's DF contains L6.
 * L6 dominates itself, but has outgoing edge to L2, hence L6's DF contains L2.
 
-In summary the DF calculation looks correct. To doubly verify this, I would like to implement an alternative DF calculator and confirm results are the same.
+In summary the DF calculation looks correct. To doubly verify this, I would like to implement an alternative DF calculator and confirm results are the same. 
+
+The original DF calculation was based on description in Engineering a Compiler by Cooper & Torczon.
+I implemented a second method described by Appel in Modern Compiler Implementation in C - discovering that there is an error in the printed edition, and the book's Errata gives the correction. 
+The two methods agree on the DF sets.
+
