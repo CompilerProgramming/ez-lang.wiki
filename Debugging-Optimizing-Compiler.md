@@ -334,3 +334,9 @@ L1:
     #LIVEIN  = {}
     #LIVEOUT = {}
 ```
+The liveness calculation looks correct to me.
+
+I was tempted to start this investigation in the SSA transformation step that is responsible for renaming vars, because the bug seems to indicate erroneous renaming. However, it was important to verify that the inputs to the SSA transform step are correct, so above was worthwhile.
+
+## SSA Renaming
+
