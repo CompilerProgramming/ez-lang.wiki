@@ -242,4 +242,7 @@ L3: L2
 L5: L6
 L6: L2
 ```
+To check this we have to look back at the CFG and consult the Dominator Tree for each block. We look for edges going out from a BB's domination region (all blocks dominated by it plus itself).
 
+* L0 seems correct
+* L2 dominates all blocks except L0; but there is an edge from the dominated region back to L2 (from L6). So this looks correct.
