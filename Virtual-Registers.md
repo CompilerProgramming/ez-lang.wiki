@@ -80,7 +80,6 @@ The requirement is that we need to be able to tell that these are all versions o
 
 To support this there is specialized type of virtual Register - this is called SSARegister. Here is how this might look for above example:
 
-| ------ | -------------- | ------------------- | ---------- | ----------- | ----------- |
 | name   | register type  | virtual register ID | frame slot | original ID | SSA version |
 | ------ | -------------- | ------------------- | ---------- | ----------- | ----------- |
 | y      | Virtual        | 1                   | 0          | NA          | NA          |
