@@ -27,3 +27,13 @@ func foo(x: Int)
 ```
 The variable `i` has two defined instances, each has a different lifetime. From a compiler's standpoint, each instance of `i` must be mapped to a distinct virtual register.
 
+* The second requirement is that although each virtual register is unique - they may get mapped to the same physical slot eventually. If we are targeting a CPU then this final location may be a CPU register or a memory location in the function's stack frame. In optvm module, we target an abstract virtual machine, a VM that is. This abstract machine supports unlimited number of virtual registers per function. Each such register is a 64-bit slot in the function's stack frame. We call this a `frameSlot` in the implementation.
+
+So in the above example, after compiling the two virtual registers that represent `i` may end up pointing to the same `frameSlot`.
+
+| source variable | virtual register ID | frame slot |
+| --------------- | ------------------- | ---------- |
+| a               | 1                   | 0          |
+| a               | 2                   | 0          |
+
+
