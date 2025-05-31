@@ -69,7 +69,26 @@ func foo(x: Int)->Int
   {
     y1 = 5
   }
-  var y3 = phi(y,y1)
-  return y3
+  var y2 = phi(y,y1)
+  return y2
 }
 ```
+
+We now have the original virtual Register `y` but also two new versions of this: `y1` and `y2`.
+
+The requirement is that we need to be able to tell that these are all versions of `y`.
+
+To support this there is specialized type of virtual Register - this is called SSARegister. Here is how this might look for above example:
+
+| ------ | -------------- | ------------------- | ---------- | ----------- | ----------- |
+| name   | register type  | virtual register ID | frame slot | original ID | SSA version |
+| ------ | -------------- | ------------------- | ---------- | ----------- | ----------- |
+| y      | Virtual        | 1                   | 0          | NA          | NA          |
+| y1     | SSA            | 2                   | -1         | 1           | 1           |
+| y2     | SSA            | 3                   | -1         | 1           | 2           |
+
+Observe following:
+
+* The name of the SSA register is a concatenation of the original name with SSA version.
+* The SSA register's original ID refers back to the register ID for `y`.
+
