@@ -82,7 +82,7 @@ To support this there is specialized type of virtual Register - this is called S
 
 | name   | register type  | virtual register ID | frame slot | original ID | SSA version |
 | ------ | -------------- | ------------------- | ---------- | ----------- | ----------- |
-| y      | Virtual        | 1                   | 0          | NA          | NA          |
+| y      | Virtual        | 1                   | 1          | NA          | NA          |
 | y1     | SSA            | 2                   | -1         | 1           | 1           |
 | y2     | SSA            | 3                   | -1         | 1           | 2           |
 
@@ -90,4 +90,12 @@ Observe following:
 
 * The name of the SSA register is a concatenation of the original name with SSA version.
 * The SSA register's original ID refers back to the register ID for `y`.
+* Note that frame slot is set to -1 on SSA registers - SSA registers are converted to regular registers when the compiler exits SSA. See below on life cycle of the frame slot.
 
+### Life Cycle of the Frame Slot
+
+| Stage    | Frame Slot  |
+| -------- | ----------- |
+| Pre-SSA  | Same as Register ID |
+| SSA      | -1                  |
+| Post Reg Allocation | Slot assigned by Register Allocator |
