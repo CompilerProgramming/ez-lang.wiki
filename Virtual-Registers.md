@@ -31,7 +31,7 @@ The variable `i` has two defined instances, each has a different lifetime. From 
 
 ## Each Virtual Register Eventually Gets Assigned To A Potentially Shared Physical Slot
 
-The second requirement is that although each virtual register is unique - they may get mapped to the same physical slot eventually. If we are targeting a CPU then this final location may be a CPU register or a memory location in the function's stack frame. In optvm module, we target an abstract virtual machine, a VM that is. This abstract machine supports unlimited number of virtual registers per function. Each such register is a 64-bit slot in the function's stack frame. We call this a `frameSlot` in the implementation.
+The second requirement is that although each virtual register is unique - they may get mapped to the same physical slot eventually. If we are targeting a CPU then this final location may be a CPU register or a memory location in the function's stack frame. In optvm module, we target an abstract virtual machine, a VM that is. This abstract machine supports unlimited number of virtual registers per function. Each such register is a slot in the function's stack frame. We call this a `frameSlot` in the implementation.
 
 So in the above example, after compiling the two virtual registers that represent `i` may end up pointing to the same `frameSlot`.
 
@@ -88,9 +88,10 @@ To support this there is specialized type of virtual Register - this is called S
 
 Observe following:
 
-* The name of the SSA register is a concatenation of the original name with SSA version.
+* The name of the SSA register is a concatenation of the original name with SSA version. 
 * The SSA register's original ID refers back to the register ID for `y`.
 * Note that frame slot is set to -1 on SSA registers - SSA registers are converted to regular registers when the compiler exits SSA. See below on life cycle of the frame slot.
+* The register ID is always unique per register.
 
 ### Life Cycle of the Frame Slot
 
@@ -98,4 +99,12 @@ Observe following:
 | -------- | ----------- |
 | Pre-SSA  | Same as Register ID |
 | SSA      | -1                  |
-| Post Reg Allocation | Slot assigned by Register Allocator |
+| Post Register Allocation | Slot assigned by Register Allocator |
+
+## Def Use Chains
+
+If a compiler only ever has SSA form then we can attach the Use chain for each Register to the Register itself.
+
+In the EeZee compiler we would like to support optimizations on non-SSA form as well as SSA form. Hence we cannot assume that there will only be a single definition for a Register. We therefore main Def Use Chains independently of Registers.
+
+
