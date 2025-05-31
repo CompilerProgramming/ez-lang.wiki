@@ -40,4 +40,36 @@ So in the above example, after compiling the two virtual registers that represen
 | i               | 1                   | 0          |
 | i               | 2                   | 0          |
 
+## In SSA Form a Register may be Versioned
 
+Consider this example:
+
+```
+func foo(x: Int)->Int
+{
+  var y = 0
+  if (x == 1)
+  {
+    y = 5
+  }
+  return y
+}
+```
+
+Since this function has a single declaration of the variable `y` initially this variable gets a unique virtual Register slot.
+
+But after SSA form this function looks something like this:
+
+```
+func foo(x: Int)->Int
+{
+  var y = 0
+  var y1: Int
+  if (x == 1)
+  {
+    y1 = 5
+  }
+  var y3 = phi(y,y1)
+  return y3
+}
+```
