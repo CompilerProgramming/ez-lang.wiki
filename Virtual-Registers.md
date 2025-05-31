@@ -2,7 +2,7 @@
 
 Compilers often use named slots to represent locations where a value will be stored. These named slots are virtual in the sense that they may be mapped in the end to a CPU register or a function's stack frame. In our compiler we use the term Register to denote such a virtual slot.
 
-Instructions can define a Register, or use one or more Registers. 
+Instructions can define a Register, or use one or more Registers.
 
 # Design Considerations
 
@@ -105,6 +105,15 @@ Observe following:
 
 If a compiler only ever has SSA form then we can attach the Use chain for each Register to the Register itself.
 
-In the EeZee compiler we would like to support optimizations on non-SSA form as well as SSA form. Hence we cannot assume that there will only be a single definition for a Register. We therefore main Def Use Chains independently of Registers.
+In the EeZee compiler we would like to support optimizations on non-SSA form as well as SSA form. Hence we cannot assume that there will only be a single definition for a Register. We therefore maintain Def Use Chains independently of Registers.
 
+# Comparison with LLVM
 
+LLVM has a similar concept - its called a Value. But there are some differences:
+
+* LLVM IR is always SSA. 
+* LLVM Instructions are also Values, whereas in EeZee compiler, Instructions and Registers do not share a common base type.
+
+# Comparison with Simple
+
+In Simple, which is a Sea of Nodes implementation, all values are Nodes, and Nodes are SSA always. Hence Simple maintains Def Use chains directly on Nodes. Each Instruction in Simple is also a Node, but not all Instructions represent values.
