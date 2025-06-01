@@ -80,40 +80,75 @@ The requirement is that we need to be able to tell that these are all versions o
 
 To support this there is specialized type of virtual Register - this is called SSARegister. Here is how this might look for above example:
 
-| name   | register type  | virtual register ID | frame slot | original ID | SSA version |
-| ------ | -------------- | ------------------- | ---------- | ----------- | ----------- |
-| y      | Virtual        | 1                   | 1          | NA          | NA          |
-| y1     | SSA            | 2                   | -1         | 1           | 1           |
-| y2     | SSA            | 3                   | -1         | 1           | 2           |
+| name   | register type  | virtual register ID | frame slot | original Reg Number | SSA version |
+| ------ | -------------- | ------------------- | ---------- | ------------------- | ----------- |
+| y      | Virtual        | 1                   | 1          | NA                  | NA          |
+| y1     | SSA            | 2                   | -1         | 1                   | 1           |
+| y2     | SSA            | 3                   | -1         | 1                   | 2           |
 
 Observe following:
 
 * The name of the SSA register is a concatenation of the original name with SSA version. 
-* The SSA register's original ID refers back to the register ID for `y`.
-* Note that frame slot is set to -1 on SSA registers - SSA registers are converted to regular registers when the compiler exits SSA. See below on life cycle of the frame slot.
+* The SSA register's original Reg Number refers back to the register ID for `y`.
+* The frame slot is set to -1 on SSA registers - SSA registers are converted to regular registers when the compiler exits SSA. See below on life cycle of the frame slot.
 * The register ID is always unique per register.
 
 ### Life Cycle of the Frame Slot
 
-| Stage    | Frame Slot  |
-| -------- | ----------- |
-| Pre-SSA  | Same as Register ID |
-| SSA      | -1                  |
+| Stage    | Register type | Frame Slot  |
+| -------- | ------------- | ----------  |
+| Pre-SSA  | Virtual       | Same as Register ID |
+| SSA      | Virtual       | Same as Register ID |
+| SSA      | SSA Register  | -1                  |
 | Post Register Allocation | Slot assigned by Register Allocator |
 
 ## Def Use Chains
 
-If a compiler only ever has SSA form then we can attach the Use chain for each Register to the Register itself.
+If a compiler only ever uses SSA form then we can attach the Def-Use chain for each Register to the Register itself.
 
 In the EeZee compiler we would like to support optimizations on non-SSA form as well as SSA form. Hence we cannot assume that there will only be a single definition for a Register. We therefore maintain Def Use Chains independently of Registers.
 
 # Comparison with LLVM
 
-LLVM has a similar concept - its called a Value. But there are some differences:
+LLVM IR has a similar concept - its called a Value. But there are some differences:
 
 * LLVM IR is always SSA. 
 * LLVM Instructions are also Values, whereas in EeZee compiler, Instructions and Registers do not share a common base type.
 
 # Comparison with Simple
 
-In Simple, which is a Sea of Nodes implementation, all values are Nodes, and Nodes are SSA always. Hence Simple maintains Def Use chains directly on Nodes. Each Instruction in Simple is also a Node, but not all Instructions represent values.
+In Simple, which is a Sea of Nodes implementation, instructions are represented as Nodes. Some instructions 
+result in values; a Instruction Node also represents the value of the Instruction. Nodes are always SSA, therefore, Simple maintains Def Use chains directly on Nodes. 
+
+# Implementation Details
+
+The class definitions are shown below. Some fields have been excluded for clarity:
+
+```java
+public class Register {
+    public final int id;
+    protected final String name;
+    protected int frameSlot;
+
+    public int nonSSAId() {
+        return frameSlot;
+    }
+
+    public static class SSARegister extends Register {
+        public final int ssaVersion;
+        public final int originalRegNumber;
+        public SSARegister(Register original, int id, int version) {
+            super(id, original.name+"_"+version, original.type, -1);
+            this.originalRegNumber = original.id;
+            this.ssaVersion = version;
+        }
+        @Override
+        public int nonSSAId() {
+            return originalRegNumber;
+        }
+    }
+}
+```
+
+* The method named `nonSSAId()` is used by the compiler when it needs to ignore the SSA version.
+
