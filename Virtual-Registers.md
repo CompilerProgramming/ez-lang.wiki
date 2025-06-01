@@ -1,8 +1,10 @@
 # Introduction
 
-Compilers often use named slots to represent locations where a value will be stored. These named slots are virtual in the sense that they may be mapped in the end to a CPU register or a function's stack frame. In our compiler we use the term Register to denote such a virtual slot.
+Compilers often use named slots to represent locations where a value will be stored. These named slots are virtual in the sense that they model an abstract machine with unlimited registers. However these virtual registers are eventually mapped to a CPU register or to a location in the function's stack frame. 
 
-Instructions can define a Register, or use one or more Registers.
+In our compiler we use the term Register to denote such a virtual slot.
+
+Instructions can define a Register, and/or use one or more Registers.
 
 # Design Considerations
 
@@ -31,7 +33,7 @@ The variable `i` has two defined instances, each has a different lifetime. From 
 
 ## Each Virtual Register Eventually Gets Assigned To A Potentially Shared Physical Slot
 
-The second requirement is that although each virtual register is unique - they may get mapped to the same physical slot eventually. If we are targeting a CPU then this final location may be a CPU register or a memory location in the function's stack frame. In optvm module, we target an abstract virtual machine, a VM that is. This abstract machine supports unlimited number of virtual registers per function. Each such register is a slot in the function's stack frame. We call this a `frameSlot` in the implementation.
+The second requirement is that although each virtual register is unique - multiple virtual registers may get mapped to the same physical slot eventually. If we are targeting a CPU then this final location may be a CPU register or a memory location in the function's stack frame. In optvm module, we target an abstract virtual machine, a VM that is. This abstract machine supports unlimited number of virtual registers per function. Each such register is a slot in the function's stack frame. We call this a `frameSlot` in the implementation.
 
 So in the above example, after compiling the two virtual registers that represent `i` may end up pointing to the same `frameSlot`.
 
