@@ -120,7 +120,7 @@ LLVM IR has a similar concept - its called a Value. But there are some differenc
 # Comparison with Simple
 
 In Simple, which is a Sea of Nodes implementation, instructions are represented as Nodes. Some instructions 
-result in values; a Instruction Node also represents the value of the Instruction. Nodes are always SSA, therefore, Simple maintains Def Use chains directly on Nodes. 
+result in values. An instance of a Node represents the value of the Instruction, the class of the Node gives the operation type of the Instruction. Nodes are always SSA, therefore, Simple maintains Def Use chains directly on Nodes. 
 
 # Implementation Details
 
