@@ -102,7 +102,7 @@ Observe following:
 | Pre-SSA  | Virtual       | Same as Register ID |
 | SSA      | Virtual       | Same as Register ID |
 | SSA      | SSA Register  | -1                  |
-| Post Register Allocation | n, possibly shared with other registers | Slot assigned by Register Allocator |
+| Post Register Allocation | Virtual | Slot assigned by Register Allocator |
 
 ## Def Use Chains
 
