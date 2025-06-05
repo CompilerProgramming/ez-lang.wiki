@@ -4,7 +4,7 @@ Compilers often use named slots to represent locations where a value will be sto
 
 In our compiler we use the term Register to denote such a virtual slot.
 
-Instructions can define a Register, and/or use one or more Registers.
+Instructions can define a Register, and/or use one or more Registers. Defining means assigning a value to a Register.
 
 # Design Considerations
 
@@ -42,7 +42,9 @@ So in the above example, after compiling the two virtual registers that represen
 | i               | 1                   | 0          |
 | i               | 2                   | 0          |
 
-## In SSA Form a Register may be Versioned
+Why does this happen? For efficiency and better use of memory - if two variables do not overlap in their lifetimes, they can share the same slot. More about this when we discuss Register Allocation, in a future write-up. 
+
+## In SSA Form A Register May Be Versioned
 
 Consider this example:
 
@@ -80,7 +82,7 @@ We now have the original virtual Register `y` but also two new versions of this:
 
 The requirement is that we need to be able to tell that these are all versions of `y`.
 
-To support this there is specialized type of virtual Register - this is called SSARegister. Here is how this might look for above example:
+To support this we use a specialized type of virtual Register called SSARegister. Here is how this might look for above example:
 
 | name   | register type  | virtual register ID | frame slot | original Reg Number | SSA version |
 | ------ | -------------- | ------------------- | ---------- | ------------------- | ----------- |
@@ -94,6 +96,8 @@ Observe following:
 * The SSA register's original Reg Number refers back to the register ID for `y`.
 * The frame slot is set to -1 on SSA registers - SSA registers are converted to regular registers when the compiler exits SSA. See below on life cycle of the frame slot.
 * The register ID is always unique per register.
+
+The compiler can treat each Register as unique by referring to the register ID, or ignore versions and treat all three registers as part of the same underlying name.
 
 ### Life Cycle of the Frame Slot
 
@@ -112,10 +116,11 @@ In the EeZee compiler we would like to support optimizations on non-SSA form as 
 
 # Comparison with LLVM
 
-LLVM IR has a similar concept - its called a Value. But there are some differences:
+LLVM IR has a similar concept to our Register - its called a Value. But there are some differences:
 
 * LLVM IR is always SSA. 
 * LLVM Instructions are also Values, whereas in EeZee compiler, Instructions and Registers do not share a common base type.
+* Actually, LLVM uses Value as the base type for many different types of entities.
 
 # Comparison with Simple
 
