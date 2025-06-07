@@ -114,6 +114,12 @@ If a compiler only ever uses SSA form then we can attach the Def-Use chain for e
 
 In the EeZee compiler we would like to support optimizations on non-SSA form as well as SSA form. Hence we cannot assume that there will only be a single definition for a Register. We therefore maintain Def Use Chains independently of Registers.
 
+# Each Register Has Unique Integer ID
+
+Each Register is given a unique ID. Of course SSA Registers also have the notion of shared identity. 
+
+It is useful to assign each Register an ID from a densely packed sequence of integers. This enables using the Register's ID as a bit in a bitset for various calculations, for example, in the Liveness calculation.
+
 # Comparison with LLVM
 
 LLVM IR has a similar concept to our Register - its called a Value. But there are some differences:
