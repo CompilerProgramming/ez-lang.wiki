@@ -118,4 +118,38 @@ The optimizer will most likely need to compute and maintain Dominator Trees and 
 
 It is useful for Basic Blocks to be assigned a unique ID from a densely packed sequence of integers, this makes for a good way to generate names for the BBs, but also can be used to key into auxiliary data structures.
 
+```
+public class BasicBlock {
+    public final int bid;
 
+    /**
+     * The preorder traversal number, also acts as a flag indicating whether the
+     * BB is yet to be visited (_pre==0 means not yet visited).
+     */
+    int pre;
+    /**
+     * The depth of the BB in the dominator tree
+     */
+    int domDepth;
+    /**
+     * Reverse post order traversal number;
+     * Sort node list in ascending order by this to traverse graph in reverse post order.
+     * In RPO order if an edge exists from A to B we visit A followed by B, but cycles have to
+     * be dealt with in another way.
+     */
+    int rpo;
+    /**
+     * Immediate dominator is the closest strict dominator.
+     */
+    public BasicBlock idom;
+    /**
+     * Nodes for whom this node is the immediate dominator,
+     * thus the dominator tree.
+     */
+    public List<BasicBlock> dominatedChildren;
+    /**
+     * Dominance frontier
+     */
+    public Set<BasicBlock> dominationFrontier;
+}
+```
