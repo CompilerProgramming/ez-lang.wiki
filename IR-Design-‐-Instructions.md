@@ -124,8 +124,7 @@ public class BasicBlock {
     int bid;
 
     /**
-     * The preorder traversal number, also acts as a flag indicating whether the
-     * BB is yet to be visited (_pre==0 means not yet visited).
+     * The preorder traversal number.
      */
     int pre;
     /**
@@ -133,10 +132,7 @@ public class BasicBlock {
      */
     int domDepth;
     /**
-     * Reverse post order traversal number;
-     * Sort node list in ascending order by this to traverse graph in reverse post order.
-     * In RPO order if an edge exists from A to B we visit A followed by B, but cycles have to
-     * be dealt with in another way.
+     * Reverse post order traversal number.
      */
     int rpo;
     /**
