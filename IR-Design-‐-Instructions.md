@@ -118,7 +118,7 @@ The optimizer will most likely need to compute and maintain Dominator Trees and 
 
 It is useful for Basic Blocks to be assigned a unique ID from a densely packed sequence of integers, this makes for a good way to generate names for the BBs, but also can be used to key into auxiliary data structures.
 
-```
+```java
 public class BasicBlock {
     public final int bid;
 
