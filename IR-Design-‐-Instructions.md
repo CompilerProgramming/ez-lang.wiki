@@ -10,13 +10,33 @@ The discussion here is primarily for linear Intermediate Representations. By lin
 
 For many algorithms we need to operate on the control flow graph. It is important to organize the instructions into Basic Blocks, where each BB encapsulates instructions that are executed sequentially. The final instruction in the BB must a jump to some other BB.
 
+```java
+public class BasicBlock {
+    List<Instruction> instructions;
+}
+```
+
 # Control Flow Graph 
 
 The Basic Blocks should contain links to predecessor and successor BBs - this forms the Control Flow graph. The links are driven by the jump instructions that terminate each BB.
 
+```java
+public class BasicBlock {
+    List<Instruction> instructions;
+    List<BasicBlock> successors;
+    List<BasicBlock> predecessors;
+}
+```
+
 # Instruction Operands
 
-Instructions deal with values, some of those may be Virtual Registers, some Constants, and even Basic Blocks, for example in jump Instructions. We therefore create a type called Operand that represents values handled by an Instruction. Operands can have different subtypes (in an OO design, or an Operand can be a union or sumtype in non-OO languages) - where each subtype is for a specific type of value.
+Instructions deal with values, some of those may be Virtual Registers, some Constants, and even Basic Blocks, for example in jump Instructions. We therefore create a type called Operand that represents values handled by an Instruction. Operands can have different subtypes in an OO design (or an Operand can be a union or sumtype in non-OO languages) - where each subtype is for a specific type of value.
+
+```java
+class Operand {}
+class RegisterOperand extends Operand {}
+class ConstantOperand extends Operand {}
+```
 
 # Instructions Define and Use Registers
 
@@ -28,6 +48,25 @@ From the optimization point of view, it is important to model the Instruction in
 * Replace a specific use of a Register - or replace all uses - a Register may be replaced by another Register or by something else such as a Constant.
 
 Whether an Instruction defines a Register and/or uses Values including Registers depends on the Instruction type. So each Instruction type sets its own requirements, however, all Instructions satisfy the interface requirements above, so that the optimizer can treat each instruction uniformly.
+
+```java
+class Instruction {
+    // Does this instruction define a value?
+    public boolean definesVar();
+    // Get the defined value
+    public Register def();
+    // Get register uses
+    public List<Register> uses();
+    // Replace register that is defined
+    public void replaceDef(Register newReg);
+    // Replace uses
+    public void replaceUses(Register[] newUses);
+    // Replace specific use
+    public boolean replaceUse(Register oldUse, Register newUse);
+    // Replace specific register with constant
+    public void replaceWithConstant(Register register, ConstantOperand constantOperand);
+}
+```
 
 # Phis Are Special
 
