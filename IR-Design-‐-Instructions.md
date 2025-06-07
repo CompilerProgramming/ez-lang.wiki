@@ -52,19 +52,19 @@ Whether an Instruction defines a Register and/or uses Values including Registers
 ```java
 class Instruction {
     // Does this instruction define a value?
-    public boolean definesVar();
+    boolean definesVar();
     // Get the defined value
-    public Register def();
+    Register def();
     // Get register uses
-    public List<Register> uses();
+    List<Register> uses();
     // Replace register that is defined
-    public void replaceDef(Register newReg);
+    void replaceDef(Register newReg);
     // Replace uses
-    public void replaceUses(Register[] newUses);
+    void replaceUses(Register[] newUses);
     // Replace specific use
-    public boolean replaceUse(Register oldUse, Register newUse);
+    boolean replaceUse(Register oldUse, Register newUse);
     // Replace specific register with constant
-    public void replaceWithConstant(Register register, ConstantOperand constantOperand);
+    void replaceWithConstant(Register register, ConstantOperand constantOperand);
 }
 ```
 
@@ -74,20 +74,18 @@ Phi instructions also define a Register and use one or more Registers, but Phis 
 
 ```java
 class Phi extends Instruction {
-
         // def = value
-        public Register value();
-        public void replaceValue(Register newReg);
+        Register value();
+        void replaceValue(Register newReg);
 
         // input = use
-        public int numInputs();
-        public Operand input(int i);
-        public Register inputAsRegister(int i);
-        public boolean isRegisterInput(int i);
-        public Register[] inputRegisters();
-        public void replaceInput(int i, Register newReg);
-        public void removeInput(int i);
-
+        int numInputs();
+        Operand input(int i);
+        Register inputAsRegister(int i);
+        boolean isRegisterInput(int i);
+        Register[] inputRegisters();
+        void replaceInput(int i, Register newReg);
+        void removeInput(int i);
 }
 ```
 
@@ -120,7 +118,10 @@ It is useful for Basic Blocks to be assigned a unique ID from a densely packed s
 
 ```java
 public class BasicBlock {
-    public final int bid;
+    /**
+     * Unique BB ID
+     */
+    int bid;
 
     /**
      * The preorder traversal number, also acts as a flag indicating whether the
@@ -141,15 +142,15 @@ public class BasicBlock {
     /**
      * Immediate dominator is the closest strict dominator.
      */
-    public BasicBlock idom;
+    BasicBlock idom;
     /**
      * Nodes for whom this node is the immediate dominator,
      * thus the dominator tree.
      */
-    public List<BasicBlock> dominatedChildren;
+    List<BasicBlock> dominatedChildren;
     /**
      * Dominance frontier
      */
-    public Set<BasicBlock> dominationFrontier;
+    Set<BasicBlock> dominationFrontier;
 }
 ```
