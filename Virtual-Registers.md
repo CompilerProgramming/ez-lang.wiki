@@ -163,3 +163,6 @@ public class Register {
 
 * The method named `nonSSAId()` is used by the compiler when it needs to ignore the SSA version.
 
+# See Also
+
+* [IR Design - Instructions](https://github.com/CompilerProgramming/ez-lang/wiki/IR-Design-%E2%80%90-Instructions)
