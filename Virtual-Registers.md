@@ -142,7 +142,7 @@ public class Register {
     protected int frameSlot;
 
     public int nonSSAId() {
-        return frameSlot;
+        return id;
     }
 
     public static class SSARegister extends Register {
