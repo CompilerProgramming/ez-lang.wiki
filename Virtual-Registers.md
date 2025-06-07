@@ -110,7 +110,7 @@ The compiler can treat each Register as unique by referring to the register ID, 
 
 ## Each Register Has Unique Integer ID
 
-It is useful to assign each Register an ID from a densely packed sequence of integers. This enables using the Register's ID as a bit in a bitset for various calculations, for example, in the Liveness calculation.
+It is useful to assign each Register an ID from a densely packed sequence of integers. This enables using the Register's ID as a bit in a bitset for various calculations, for example, in the Liveness calculation or building of Interference Graph.
 
 ## Def Use Chains
 
