@@ -72,6 +72,25 @@ class Instruction {
 
 Phi instructions also define a Register and use one or more Registers, but Phis do not have the same semantics as other instructions in many situations, such as when computing Liveness. So a consideration is how to model Phi instructions, whether they obey the general interface or have their own specialized interface. In EeZee language we give Phi instructions their own interface, which is similar to the general instruction but ensures that Phis cannot be erroneously manipulated by the optimizer. This has a trade off because there are scenarios where Phis do not require the special treatment.
 
+```java
+class Phi extends Instruction {
+
+        // def = value
+        public Register value();
+        public void replaceValue(Register newReg);
+
+        // input = use
+        public int numInputs();
+        public Operand input(int i);
+        public Register inputAsRegister(int i);
+        public boolean isRegisterInput(int i);
+        public Register[] inputRegisters();
+        public void replaceInput(int i, Register newReg);
+        public void removeInput(int i);
+
+}
+```
+
 # Instructions Can Be Replaced 
 
 The optimizer must be able to:
