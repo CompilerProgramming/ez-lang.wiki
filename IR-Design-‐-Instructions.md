@@ -95,6 +95,7 @@ The optimizer must be able to:
 
 * Identify an instruction
 * Replace it with a new Instruction
+* Or delete it
 
 Thus every Instruction must have an identity. It is also helpful for an Instruction to know which BB it lives in.
 
