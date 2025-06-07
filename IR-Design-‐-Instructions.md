@@ -41,3 +41,16 @@ The optimizer must be able to:
 * Replace it with a new Instruction
 
 Thus every Instruction must have an identity. 
+
+# Define Data Structures
+
+Compiler must be able to operate and manipulate BBs, Instructions,  Operands and Registers - so it is important to model these as data structures, and not encode them into a serialized form until the end. Some languages such as Lua directly encode instructions - this is only suitable for single pass compilers that do not do optimizations.
+
+# Def Use Chains
+
+Def use chains link Instructions to Registers - in SSA for, each Register can have a list of Instructions that use it. In non-SSA form, a Register may have multiple definitions and each definition its own set of Uses. Think how this will be handled.
+
+# Walking Basic Blocks
+
+Basic Blocks may need to be traversed in specific order such as Reverse Post Order (RPO). To support this auxiliary information has to be recorded for each Basic Block.
+
