@@ -101,11 +101,11 @@ Thus every Instruction must have an identity. It is also helpful for an Instruct
 
 # Define Data Structures
 
-Compiler must be able to operate and manipulate BBs, Instructions,  Operands and Registers - so it is important to model these as data structures, and not encode them into a serialized form until the end. Some languages such as Lua directly encode instructions - this is only suitable for single pass compilers that do not do optimizations.
+The compiler must be able to operate and manipulate BBs, Instructions,  Operands and Registers - so it is important to model these as data structures, and not encode them into a serialized form until the end. Some languages such as Lua directly encode instructions - this is only suitable for single pass compilers that do not do optimizations.
 
 # Def Use Chains
 
-Def use chains link Instructions to Registers - in SSA for, each Register can have a list of Instructions that use it. In non-SSA form, a Register may have multiple definitions and each definition its own set of Uses. Think how this will be handled.
+Def use chains link Instructions to Registers - in SSA form, each Register can have a set of Instructions that use it. In non-SSA form, a Register may have multiple definitions and each definition its own set of Uses. Think how this will be handled.
 
 # Walking Basic Blocks
 
